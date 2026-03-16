@@ -1,0 +1,54 @@
+<!-- 首页 -->
+<view class="container">
+
+  <!-- 顶部 Banner -->
+  <swiper class="banner" autoplay circular interval="3000" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{item.img}}" mode="aspectFill" class="banner-img" bindtap="onBannerTap" data-item="{{item}}" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 功能宫格 -->
+  <view class="card grid">
+    <view class="grid-item" wx:for="{{menuItems}}" wx:key="id" bindtap="onMenuTap" data-item="{{item}}">
+      <view class="grid-icon" style="background:{{item.color}}">
+        <text>{{item.icon}}</text>
+      </view>
+      <text class="grid-label">{{item.label}}</text>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="notice card flex-between" wx:if="{{notice}}">
+    <text class="notice-tag">公告</text>
+    <scroll-view scroll-x class="notice-text flex-1">
+      <text>{{notice}}</text>
+    </scroll-view>
+    <text class="text-secondary">›</text>
+  </view>
+
+  <!-- 推荐列表 -->
+  <view class="section-title flex-between">
+    <text class="text-bold text-lg">推荐内容</text>
+    <text class="text-primary text-sm" bindtap="goToList">查看全部 ›</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading"><text>加载中...</text></view>
+  <view wx:elif="{{items.length === 0}}" class="empty">
+    <text>🌊</text><text>暂无内容</text>
+  </view>
+  <view wx:else>
+    <view class="item-card card" wx:for="{{items}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+      <image src="{{item.cover}}" mode="aspectFill" class="item-img" />
+      <view class="item-info flex-1">
+        <text class="item-title text-bold">{{item.title}}</text>
+        <text class="item-desc text-secondary text-sm">{{item.desc}}</text>
+        <view class="item-footer flex-between mt-2">
+          <text class="text-secondary text-sm">{{item.date}}</text>
+          <text class="text-primary text-sm">{{item.tag}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

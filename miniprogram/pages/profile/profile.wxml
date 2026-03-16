@@ -1,0 +1,58 @@
+<!-- 我的页面 -->
+<view class="container">
+
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view wx:if="{{userInfo}}" class="user-info flex">
+      <image src="{{userInfo.avatarUrl}}" class="user-avatar" />
+      <view class="user-detail flex-1">
+        <text class="user-name text-bold">{{userInfo.nickName}}</text>
+        <text class="text-secondary text-sm">ID: {{userInfo.uid}}</text>
+      </view>
+      <text class="arrow">›</text>
+    </view>
+    <view wx:else class="login-tip flex-center" bindtap="onLogin">
+      <image src="/images/default-avatar.png" class="user-avatar" />
+      <view class="user-detail">
+        <text class="user-name">点击登录</text>
+        <text class="text-secondary text-sm">登录后享受完整功能</text>
+      </view>
+    </view>
+    <!-- 统计数字 -->
+    <view class="user-stats flex">
+      <view class="stat-item flex-center flex-col" bindtap="goList">
+        <text class="stat-num">{{stats.posts}}</text>
+        <text class="stat-label">发布</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item flex-center flex-col">
+        <text class="stat-num">{{stats.follows}}</text>
+        <text class="stat-label">关注</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item flex-center flex-col">
+        <text class="stat-num">{{stats.fans}}</text>
+        <text class="stat-label">粉丝</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-group card" wx:for="{{menuGroups}}" wx:key="title">
+    <view class="menu-group-title text-secondary text-sm">{{item.title}}</view>
+    <view class="menu-item flex-between" wx:for="{{item.items}}" wx:for-item="menu" wx:key="label" bindtap="onMenuTap" data-path="{{menu.path}}">
+      <view class="flex" style="gap:16rpx;align-items:center;">
+        <text class="menu-icon">{{menu.icon}}</text>
+        <text>{{menu.label}}</text>
+      </view>
+      <view class="flex" style="gap:8rpx;align-items:center;">
+        <text class="text-secondary text-sm" wx:if="{{menu.badge}}">{{menu.badge}}</text>
+        <text class="arrow text-secondary">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" wx:if="{{userInfo}}" bindtap="onLogout">退出登录</view>
+
+</view>

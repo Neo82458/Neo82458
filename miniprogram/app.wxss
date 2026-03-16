@@ -1,0 +1,87 @@
+/* 全局样式变量 */
+page {
+  --color-primary: #1a73e8;
+  --color-primary-light: #e8f0fe;
+  --color-danger: #ea4335;
+  --color-success: #34a853;
+  --color-warning: #fbbc04;
+  --color-text: #333;
+  --color-text-secondary: #888;
+  --color-border: #eee;
+  --color-bg: #f5f6fa;
+  --radius: 12rpx;
+  --shadow: 0 2rpx 16rpx rgba(0,0,0,0.08);
+
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 28rpx;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  box-sizing: border-box;
+}
+
+/* 通用工具类 */
+.flex        { display: flex; }
+.flex-col    { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between{ display: flex; align-items: center; justify-content: space-between; }
+.flex-1      { flex: 1; }
+
+.text-primary   { color: var(--color-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-danger    { color: var(--color-danger); }
+.text-bold      { font-weight: bold; }
+.text-sm        { font-size: 24rpx; }
+.text-lg        { font-size: 32rpx; }
+.text-xl        { font-size: 36rpx; }
+
+.mt-2 { margin-top: 20rpx; }
+.mb-2 { margin-bottom: 20rpx; }
+.p-2  { padding: 20rpx; }
+.p-3  { padding: 30rpx; }
+
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2rpx solid var(--color-primary);
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 100rpx 0;
+  color: var(--color-text-secondary);
+}
+.empty text { margin-top: 20rpx; font-size: 26rpx; }
+
+/* 加载中 */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  color: var(--color-text-secondary);
+  font-size: 26rpx;
+}

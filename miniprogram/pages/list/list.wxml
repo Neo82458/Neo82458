@@ -1,0 +1,45 @@
+<!-- 列表页 -->
+<view class="container">
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input flex">
+      <text class="search-icon">🔍</text>
+      <input placeholder="搜索..." value="{{keyword}}" bindinput="onSearch" confirm-type="search" bindconfirm="doSearch" />
+    </view>
+  </view>
+
+  <!-- 分类 Tab -->
+  <scroll-view scroll-x class="tabs">
+    <view class="tab {{activeTab===item.id?'tab-active':''}}"
+      wx:for="{{tabs}}" wx:key="id" bindtap="onTabTap" data-id="{{item.id}}">
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <!-- 列表 -->
+  <view wx:if="{{loading && items.length===0}}" class="loading"><text>加载中...</text></view>
+  <view wx:elif="{{items.length===0}}" class="empty">
+    <text>📭</text><text>没有找到相关内容</text>
+  </view>
+  <view wx:else class="list">
+    <view class="list-item card" wx:for="{{items}}" wx:key="id" bindtap="onItemTap" data-id="{{item.id}}">
+      <view class="flex-between">
+        <view class="flex-1">
+          <view class="item-title text-bold">{{item.title}}</view>
+          <view class="item-meta flex mt-2">
+            <text class="tag" style="background:{{item.tagColor}}">{{item.tag}}</text>
+            <text class="text-secondary text-sm">{{item.date}}</text>
+          </view>
+        </view>
+        <image src="{{item.cover}}" mode="aspectFill" class="item-thumb" />
+      </view>
+      <view class="item-desc text-secondary text-sm">{{item.desc}}</view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view wx:if="{{loading && items.length>0}}" class="loading"><text>加载更多...</text></view>
+  <view wx:elif="{{!hasMore && items.length>0}}" class="no-more"><text>— 已经到底了 —</text></view>
+
+</view>

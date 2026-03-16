@@ -1,0 +1,52 @@
+<!-- 详情页 -->
+<view class="container" wx:if="{{item}}">
+
+  <!-- 封面图 -->
+  <image src="{{item.cover}}" mode="aspectFill" class="cover" />
+
+  <!-- 标题区 -->
+  <view class="header card">
+    <view class="tag-row flex">
+      <text class="tag">{{item.tag}}</text>
+      <text class="text-secondary text-sm">{{item.date}}</text>
+    </view>
+    <view class="title text-bold">{{item.title}}</view>
+    <view class="meta flex-between mt-2">
+      <view class="author flex">
+        <image src="{{item.avatar}}" class="avatar" />
+        <text class="text-secondary text-sm">{{item.author}}</text>
+      </view>
+      <view class="stats flex">
+        <text class="text-secondary text-sm">👁 {{item.views}}</text>
+        <text class="text-secondary text-sm ml">❤️ {{item.likes}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 正文 -->
+  <view class="content card">
+    <rich-text nodes="{{item.content}}" />
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar flex-between">
+    <view class="action-btn flex-center {{item.liked?'liked':''}}" bindtap="onLike">
+      <text>{{item.liked ? '❤️' : '🤍'}}</text>
+      <text>{{item.likes}}</text>
+    </view>
+    <view class="action-btn flex-center" bindtap="onComment">
+      <text>💬</text>
+      <text>评论</text>
+    </view>
+    <view class="action-btn flex-center {{item.collected?'collected':''}}" bindtap="onCollect">
+      <text>{{item.collected ? '⭐' : '☆'}}</text>
+      <text>收藏</text>
+    </view>
+    <view class="action-btn flex-center" open-type="share">
+      <text>↗️</text>
+      <text>分享</text>
+    </view>
+  </view>
+
+</view>
+<view wx:else class="loading"><text>加载中...</text></view>
